@@ -5,7 +5,7 @@ services:
       - "5672:5672"
       - "15672:15672"
     networks:
-      - hav-net
+      - fit-net
 
   vault:
     image: hashicorp/vault:1.20
@@ -34,7 +34,7 @@ services:
     volumes:
       - ./vault-volume:/vault/certs:ro
     networks:
-      - hav-net
+      - fit-net
 
   mongodb:
     image: mongo:latest
@@ -48,7 +48,7 @@ services:
     volumes:
       - mongo-data:/data/db
     networks:
-      - hav-net
+      - fit-net
 
   loki:
     image: grafana/loki
@@ -57,7 +57,7 @@ services:
       - "3100:3100"
     command: -config.file=/etc/loki/local-config.yaml
     networks:
-      - hav-net
+      - fit-net
 
   grafana:
     image: grafana/grafana:latest
@@ -71,12 +71,12 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
     networks:
-      - hav-net
+      - fit-net
     depends_on:
       - loki
 
 networks:
-  hav-net:
+  fit-net:
     external: true
 
 volumes:
