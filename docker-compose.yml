@@ -78,6 +78,7 @@ services:
 networks:
   fit-net:
     external: true
+    name: fit-net
 
 volumes:
   mongo-data:
