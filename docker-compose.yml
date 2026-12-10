@@ -1,9 +1,15 @@
 services:
   rabbitmq:
     image: rabbitmq:management
+    hostname: rabbitmq
     ports:
       - "5672:5672"
       - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: fitlife
+      RABBITMQ_DEFAULT_PASS: fitlife
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
     networks:
       - fit-net
 
@@ -58,6 +64,9 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=admin
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     networks:
       - fit-net
     depends_on:
@@ -71,3 +80,4 @@ networks:
 volumes:
   mongo-data:
   grafana_data:
+  rabbitmq-data:
